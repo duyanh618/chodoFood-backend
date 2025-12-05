@@ -1,0 +1,37 @@
+server:
+  port: 8080
+
+
+spring:
+  application:
+    name: chodo-food
+  
+    
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/chodofood_db?useSSL=false&serverTimezone=UTC&characterEncoding=UTF-8
+    username: root
+    password: 18052005
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+
+app:
+  cors:
+    allowed-origins: http://localhost:3000,http://localhost:8081
+    allowed-methods: GET,POST,PUT,PATCH,DELETE,OPTIONS
+    allowed-headers: '*'
+    allow-credentials: true
+
+logging:
+  level:
+    org.springframework.security: OFF
+    com.chodofood: DEBUG
+    org.hibernate.SQL: DEBUG
